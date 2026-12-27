@@ -1,5 +1,5 @@
 
-name: Build and Push Wisecow Docker Image
+name: Build, Push and Deploy Wisecow
 
 on:
   push:
@@ -33,3 +33,30 @@ jobs:
           tags: |
             avinash9909/wisecow:latest
             avinash9909/wisecow:${{ github.sha }}
+
+  deploy:
+    name: Deploy to Minikube
+    needs: build-and-push
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+
+    steps:
+      - name: Verify Kubernetes connection
+        run: |
+          kubectl config current-context
+          kubectl get nodes
+
+      - name: Deploy latest image
+        run: |
+          kubectl set image deployment/wisecow-deployment \
+            wisecow=avinash9909/wisecow:${GITHUB_SHA}
+
+      - name: Wait for deployment rollout
+        run: |
+          kubectl rollout status deployment/wisecow-deployment \
+            --timeout=180s
+
+      - name: Verify deployed pods
+        run: |
+          kubectl get deployment wisecow-deployment
+          kubectl get pods -o wide
