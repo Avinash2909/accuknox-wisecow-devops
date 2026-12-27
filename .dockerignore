@@ -1,3 +1,14 @@
 .git
 .gitignore
 README.md
+
+# TLS certificates and private keys
+certs/
+*.key
+*.crt
+
+# Python environment and cache
+venv/
+__pycache__/
+*.pyc
+.env

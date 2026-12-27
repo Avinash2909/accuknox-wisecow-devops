@@ -1,9 +1,3 @@
-
-# TLS certificates and private keys
-certs/
-*.key
-*.crt
-
 # TLS certificates and private keys
 certs/
 *.key
