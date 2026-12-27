@@ -1,0 +1,20 @@
+
+# TLS certificates and private keys
+certs/
+*.key
+*.crt
+
+# TLS certificates and private keys
+certs/
+*.key
+*.crt
+
+# Kubernetes and Minikube local binaries
+kubectl
+minikube-linux-amd64
+
+# Python generated files
+__pycache__/
+*.pyc
+venv/
+.env
